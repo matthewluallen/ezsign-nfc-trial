@@ -93,7 +93,7 @@ function log(msg, cls){
   logEl.appendChild(line); logEl.scrollTop = logEl.scrollHeight;
 }
 function parseHex(s){
-  const clean=(s||"").replace(/0x/gi," ").replace(/[^0-9a-fA-F]/g," ").trim().split(/\\s+/).filter(Boolean);
+  const clean=(s||"").replace(/0x/gi," ").replace(/[^0-9a-fA-F]/g," ").trim().split(/ +/).filter(Boolean);
   const out=[]; for(const t of clean){ for(let i=0;i<t.length;i+=2) out.push(parseInt(t.substr(i,2),16)); }
   return new Uint8Array(out.filter(x=>!isNaN(x)));
 }
